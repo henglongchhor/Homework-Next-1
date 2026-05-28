@@ -36,35 +36,7 @@ export default function ProductPage() {
   const handleClear = () => setSearchTerm("");
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 to-black">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-purple-600 to-blue-600 text-white py-16 px-4 mb-12">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="text-5xl font-bold mb-4">Our Products</h1>
-          <p className="text-lg text-purple-100 mb-8">Explore our premium collection</p>
-          
-          {/* Search Bar */}
-          <div className="flex gap-3">
-            <input
-              type="text"
-              placeholder="Search products..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="flex-1 px-4 py-3 rounded-lg bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-300"
-            />
-            {searchTerm && (
-              <button
-                onClick={handleClear}
-                className="px-6 py-3 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-lg transition"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Products Grid */}
+    <div className="min-h-screen from-slate-900 to-black">
       <div className="max-w-7xl mx-auto px-4 pb-16">
         {loading ? (
           <div className="flex justify-center items-center h-48">
@@ -97,11 +69,9 @@ export default function ProductPage() {
             </div>
           </>
         ) : (
-          <div className="flex justify-center items-center h-48">
-            <p className="text-gray-400 text-xl">
-              {searchTerm ? "No products found matching your search." : "No products available."}
-            </p>
-          </div>
+          <p className="text-gray-400 text-xl">
+            {searchTerm ? "No products found matching your search." : "No products available."}
+          </p>
         )}
       </div>
     </div>
