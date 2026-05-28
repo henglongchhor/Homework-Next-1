@@ -27,14 +27,15 @@ const menuObject: NavigationMenuType[] = [
   },
 ];
 export default function NavigationMenu() {
-  let pathName = usePathname();
+  const pathName = usePathname();
   return (
     <nav className="px-5">
       {menuObject.map((menu) => {
+        const currentPath = pathName || "/";
         const isActive =
           menu.path === "/"
-            ? pathName === menu.path
-            : pathName === menu.path || pathName.startsWith(`${menu.path}`);
+            ? currentPath === menu.path
+            : currentPath === menu.path || currentPath.startsWith(`${menu.path}`);
         return (
           <Link
             key={menu.path}
